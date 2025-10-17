@@ -6,7 +6,7 @@ A Vue 3 application for browsing movie, built with modern web technologies.
 
 Visit the live application at: [Movie Listing App](https://movie-listing-app-kamil.netlify.app)
 
-![Portfolio Screenshot](https://movie-listing-app-kamil.netlify.app/preview.png)
+![Screenshot](https://movie-listing-app-kamil.netlify.app/preview.png)
 
 ## Tech Stack
 
