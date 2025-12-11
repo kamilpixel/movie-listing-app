@@ -23,7 +23,6 @@ const movieStore = useMovieStore();
 const page = ref(1)
 const itemsPerPage = ref(10)
 const headers = ref([
-   { title: 'Id', align: 'start', key: 'imdbID', sortable: false },
    { title: 'Title', align: 'start', key: 'Title', sortable: false },
    { title: 'Year', align: 'start', key: 'Year', sortable: false },
    { title: 'Favourite', key: 'favourite', sortable: false },
