@@ -24,6 +24,7 @@ import { ref, watch } from 'vue';
 import type { IMovieItem } from '@/types/movie';
 import { VIconBtn } from 'vuetify/labs/VIconBtn'
 import { useMovieStore } from '@/stores/movieStore';
+import { getMovies, searchMovies } from '@/services/mockMovieAPI';
 
 const movieStore = useMovieStore();
 const itemsPerPage = ref(10)
@@ -40,28 +41,22 @@ const search = ref('');
 
 const loadItems = async ({ page, itemsPerPage, sortBy }) => {
   loading.value = true
-  const API_URL = import.meta.env.VITE_API_URL;
   try {
-    let url = (search.value !== '') ? new URL(`${API_URL}/movies/search`) : new URL(`${API_URL}/movies`);
-    let params = { page: page };
+    let data;
     if (search.value !== '') {
-      params = { ...params, Title: movieTitle.value };
+      // Search for movies by title
+      data = await searchMovies(movieTitle.value, page, itemsPerPage);
+    } else {
+      // Get all movies
+      data = await getMovies(page, itemsPerPage);
     }
-    url.search = new URLSearchParams(params).toString();
-    const response = await fetch(url, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-      }
-    });
-    const data = await response.json();
-    if (response.ok) {
-      serverItems.value = data.data;
-      totalItems.value = data.total;
-      loading.value = false;
-    }
+    
+    serverItems.value = data.data;
+    totalItems.value = data.total;
+    loading.value = false;
   } catch (error) {
     console.error('Error fetching data:', error);
+    loading.value = false;
   }
 }
 

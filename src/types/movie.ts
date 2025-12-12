@@ -1,6 +1,6 @@
 export interface IMovieItem {
-  id: string;
-  title: string;
-  year: number;
-  favourite: boolean | undefined;
+  Title: string;
+  Year: number;
+  imdbID: string;
 }
+
